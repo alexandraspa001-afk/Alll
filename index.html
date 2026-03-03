@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUBBOX CANADA INC - Vente et Construction de Conteneurs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#E63946',
+                            dark: '#1D3557',
+                            blue: '#457B9D',
+                            light: '#F1FAEE',
+                            accent: '#A8DADC'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #E63946 0%, #457B9D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-image: 
+                linear-gradient(135deg, rgba(29, 53, 87, 0.9) 0%, rgba(69, 123, 157, 0.8) 100%),
+                url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .image-container img {
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .image-container img {
+            transform: scale(1.1);
+        }
+        .badge-new {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        }
+        .badge-used-a {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+        }
+        .badge-used-b {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass-effect border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div class="w-12 h-12 bg-brand-red rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-cube text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-heading font-bold text-2xl text-white tracking-wider">HUBBOX</h1>
+                            <p class="text-xs text-brand-accent tracking-widest">CANADA INC</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#accueil" class="text-white hover:text-brand-red transition-colors font-medium">Accueil</a>
+                        <a href="#conteneurs-neufs" class="text-white hover:text-brand-red transition-colors font-medium">Neufs</a>
+                        <a href="#conteneurs-occasion" class="text-white hover:text-brand-red transition-colors font-medium">Occasion</a>
+                        <a href="#construction" class="text-white hover:text-brand-red transition-colors font-medium">Construction</a>
+                        <a href="#temoignages" class="text-white hover:text-brand-red transition-colors font-medium">Témoignages</a>
+                        <a href="#contact" class="bg-brand-red text-white px-6 py-2 rounded-full hover:bg-red-700 transition-all transform hover:scale-105 font-semibold shadow-lg">
+                            Commander
+                        </a>
+                    </div>
+
+                    <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#accueil" class="block text-white py-2 hover:text-brand-red">Accueil</a>
+                <a href="#conteneurs-neufs" class="block text-white py-2 hover:text-brand-red">Neufs</a>
+                <a href="#conteneurs-occasion" class="block text-white py-2 hover:text-brand-red">Occasion</a>
+                <a href="#construction" class="block text-white py-2 hover:text-brand-red">Construction</a>
+                <a href="#temoignages" class="block text-white py-2 hover:text-brand-red">Témoignages</a>
+                <a href="#contact" class="block text-brand-red font-bold py-2">Commander</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center hero-pattern pt-20">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-red rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+            <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-slide-up">
+                <div class="inline-block px-4 py-2 bg-brand-red/20 border border-brand-red/30 rounded-full">
+                    <span class="text-brand-red font-semibold text-sm tracking-wider uppercase">Leader au Canada</span>
+                </div>
+                <h1 class="font-heading text-5xl lg:text-7xl font-bold text-white leading-tight text-shadow">
+                    Solutions <span class="text-brand-red">Conteneurs</span> Sur Mesure
+                </h1>
+                <p class="text-xl text-gray-200 leading-relaxed max-w-lg">
+                    Vente de conteneurs neufs et d'occasion, construction personnalisée selon vos besoins. Qualité garantie et livraison rapide partout au Canada.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#conteneurs-neufs" class="bg-brand-red text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition-all transform hover:scale-105 shadow-xl flex items-center gap-2">
+                        <i class="fas fa-shopping-cart"></i> Voir les conteneurs
+                    </a>
+                    <a href="#construction" class="glass-effect text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all border border-white/30 flex items-center gap-2">
+                        <i class="fas fa-drafting-compass"></i> Sur mesure
+                    </a>
+                </div>
+                <div class="flex items-center gap-8 pt-4">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white">1500+</div>
+                        <div class="text-sm text-gray-300">Conteneurs vendus</div>
+                    </div>
+                    <div class="w-px h-12 bg-white/20"></div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white">98%</div>
+                        <div class="text-sm text-gray-300">Clients satisfaits</div>
+                    </div>
+                    <div class="w-px h-12 bg-white/20"></div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white">24/7</div>
+                        <div class="text-sm text-gray-300">Support client</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative animate-float hidden lg:block">
+                <div class="relative w-full h-[500px] rounded-2xl shadow-2xl overflow-hidden border-4 border-gray-700">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.hysuncontainer.com/541f522a7df93cebdaa5d5e90a7ca717b607cba7.png" 
+                         alt="Conteneur HUBBOX" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <div class="bg-brand-red text-white px-6 py-3 rounded-lg font-bold text-xl shadow-lg inline-block">
+                            QUALITÉ GARANTIE
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-800">Certifié ISO</div>
+                            <div class="text-sm text-gray-500">Normes internationales</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#conteneurs-neufs" class="text-white/50 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-12 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <i class="fas fa-award text-4xl text-brand-red mb-2"></i>
+                    <div class="text-2xl font-bold text-brand-dark">10+ ans</div>
+                    <div class="text-gray-600">D'expérience</div>
+                </div>
+                <div class="p-4">
+                    <i class="fas fa-map-marker-alt text-4xl text-brand-blue mb-2"></i>
+                    <div class="text-2xl font-bold text-brand-dark">Partout</div>
+                    <div class="text-gray-600">Au Canada</div>
+                </div>
+                <div class="p-4">
+                    <i class="fas fa-truck text-4xl text-brand-red mb-2"></i>
+                    <div class="text-2xl font-bold text-brand-dark">Livraison</div>
+                    <div class="text-gray-600">Rapide & Sécurisée</div>
+                </div>
+                <div class="p-4">
+                    <i class="fas fa-shield-alt text-4xl text-brand-blue mb-2"></i>
+                    <div class="text-2xl font-bold text-brand-dark">Garantie</div>
+                    <div class="text-gray-600">5 ans incluse</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteneurs Neufs -->
+    <section id="conteneurs-neufs" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold mb-4">EN STOCK</span>
+                <h2 class="font-heading text-4xl font-bold text-brand-dark mb-4">Conteneurs <span class="text-brand-red">Neufs</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">État impeccable, jamais utilisés. Livrés avec certificat de conformité CSC et garantie complète 5 ans.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="new-containers">
+                <!-- Container 1: 20ft Standard -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.hysuncontainer.com/541f522a7df93cebdaa5d5e90a7ca717b607cba7.png" 
+                             alt="Conteneur 20 pieds Standard Neuf" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-new text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            NEUF
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">4 850 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 20' Standard</h3>
+                        <p class="text-sm text-gray-500 mb-4">6.06m x 2.44m x 2.59m (L x l x H)</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> État neuf (One Trip)</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Certificat CSC valide</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Portes doubles verrouillables</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Plancher bois marine traité</li>
+                        </ul>
+                        <button onclick="openOrderModal('new-1', 'Conteneur 20\' Standard Neuf', 4850, 'Neuf')" 
+                                class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-blue transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container 2: 40ft Standard -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.atscontainers.com/819ba6d46a16314525fe671beb97fb63479bf68d.jpg" 
+                             alt="Conteneur 40 pieds Standard Neuf" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-new text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            NEUF
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">6 200 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 40' Standard</h3>
+                        <p class="text-sm text-gray-500 mb-4">12.19m x 2.44m x 2.59m (L x l x H)</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> État neuf (One Trip)</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Certificat CSC valide</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Capacité de charge optimale</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Peinture marine résistante</li>
+                        </ul>
+                        <button onclick="openOrderModal('new-2', 'Conteneur 40\' Standard Neuf', 6200, 'Neuf')" 
+                                class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-blue transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container 3: 40ft High Cube -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/r-hcontainerservice.com/81b658b39979a80d0d1eb2b807e8d7ded50f3cb3.jpg" 
+                             alt="Conteneur 40 pieds High Cube Neuf" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-new text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            NEUF
+                        </div>
+                        <div class="absolute top-4 left-4 bg-brand-red text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                            POPULAIRE
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">6 950 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 40' High Cube</h3>
+                        <p class="text-sm text-gray-500 mb-4">12.19m x 2.44m x 2.89m (L x l x H)</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Hauteur supplémentaire +30cm</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Volume max 76m³</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Idéal stockage volumineux</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> État neuf garanti</li>
+                        </ul>
+                        <button onclick="openOrderModal('new-3', 'Conteneur 40\' High Cube Neuf', 6950, 'Neuf')" 
+                                class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-blue transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container 4: 20ft Open Top -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.heavyequipmenttransport.com/ca688d3f3aaaa6e00792d794a02a04a5acc48bc6.jpeg" 
+                             alt="Conteneur 20 pieds Open Top" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-new text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            NEUF
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">7 200 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 20' Open Top</h3>
+                        <p class="text-sm text-gray-500 mb-4">Toit ouvrant pour chargement vertical</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Toit souple en bâche résistante</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Chargement par grue</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Idéal matériel lourd/haut</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Arceaux robustes</li>
+                        </ul>
+                        <button onclick="openOrderModal('new-4', 'Conteneur 20\' Open Top Neuf', 7200, 'Neuf')" 
+                                class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-blue transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container 5: 40ft Refrigerated -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.arconcontainer.com/d486b794131f9d434e02c8b76882db307ada06d5.jpg" 
+                             alt="Conteneur 40 pieds Refrigerated Neuf" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-new text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            NEUF
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">18 500 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 40' Réfrigéré</h3>
+                        <p class="text-sm text-gray-500 mb-4">Reefer container avec groupe frigorifique</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Groupe frigo Carrier/Daikin neuf</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Température -30°C à +30°C</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Garantie groupe 2 ans</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i>Isolation polyurethane haute densité</li>
+                        </ul>
+                        <button onclick="openOrderModal('new-5', 'Conteneur 40\' Réfrigéré Neuf', 18500, 'Neuf')" 
+                                class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-blue transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container 6: 20ft Flat Rack -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.heavyhaulers.com/c8a224ae84e6da33e51521568babf992ddf27fae.jpeg" 
+                             alt="Conteneur 20 pieds Flat Rack" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-new text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            NEUF
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">8 900 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 20' Flat Rack</h3>
+                        <p class="text-sm text-gray-500 mb-4">Sans parois ni toit - Charges lourdes</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Structure acier renforcée</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Coins empilables résistants</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Idéal machines lourdes</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Collapsible (rabattable)</li>
+                        </ul>
+                        <button onclick="openOrderModal('new-6', 'Conteneur 20\' Flat Rack Neuf', 8900, 'Neuf')" 
+                                class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-blue transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteneurs Occasion -->
+    <section id="conteneurs-occasion" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-4">BON AFFAIRE</span>
+                <h2 class="font-heading text-4xl font-bold text-brand-dark mb-4">Conteneurs <span class="text-brand-blue">d'Occasion</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Excellent rapport qualité-prix. Contrôlés et certifiés par nos experts. Garantie 12 mois incluse.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="used-containers">
+                <!-- Used 1: 20ft Grade A -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group border border-gray-200">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/r-hcontainerservice.com/81b658b39979a80d0d1eb2b807e8d7ded50f3cb3.jpg" 
+                             alt="Conteneur 20 pieds Occasion Grade A" 
+                             class="w-full h-full object-cover object-center filter contrast-110">
+                        <div class="absolute top-4 right-4 badge-used-a text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            OCCASION A
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">2 200 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 20' Occasion "A"</h3>
+                        <p class="text-sm text-gray-500 mb-4">Bon état général - Étanche - Fonctionnel</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Étanchéité vérifiée</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Portes et serrures OK</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Sol intact sans trou</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Rayures superficielles uniquement</li>
+                        </ul>
+                        <button onclick="openOrderModal('used-1', 'Conteneur 20\' Occasion Grade A', 2200, 'Occasion A')" 
+                                class="w-full bg-brand-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Used 2: 40ft Grade A -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group border border-gray-200">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.steelboxcontainers.com/735829fa89eb8be8cd438ac35237ba68ec47f428.jpg" 
+                             alt="Conteneur 40 pieds Occasion Grade A" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-used-a text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            OCCASION A
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">3 200 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 40' Occasion "A"</h3>
+                        <p class="text-sm text-gray-500 mb-4">Excellent état - Prêt à l'emploi</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Structure solide</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Pas de fuite ni rouille perforante</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Ouverture/fermeture facile</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Peinture d'origine acceptable</li>
+                        </ul>
+                        <button onclick="openOrderModal('used-2', 'Conteneur 40\' Occasion Grade A', 3200, 'Occasion A')" 
+                                class="w-full bg-brand-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Used 3: 20ft Grade B (Economy) -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group border border-gray-200">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/onsite-cdn.sfo3.cdn.digitaloceanspaces.com/15e500b62de56f6f1afc9bf3baaa6bf5d49d02a8.webp" 
+                             alt="Conteneur 20 pieds Occasion Grade B" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-used-b text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            OCCASION B
+                        </div>
+                        <div class="absolute top-4 left-4 bg-brand-red text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                            PRIX CASSÉ
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">1 650 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 20' Occasion "B"</h3>
+                        <p class="text-sm text-gray-500 mb-4">État moyen - Fonctionnel - Économique</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-yellow-600 mr-2"></i> Étanchéité OK (peut-être retouches)</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-yellow-600 mr-2"></i> Rouille superficielle acceptée</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-yellow-600 mr-2"></i> Réparations mineures visibles</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-yellow-600 mr-2"></i> Idéal stockage non sensible</li>
+                        </ul>
+                        <button onclick="openOrderModal('used-3', 'Conteneur 20\' Occasion Grade B', 1650, 'Occasion B')" 
+                                class="w-full bg-brand-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Used 4: 40ft High Cube -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group border border-gray-200">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.atscontainers.com/819ba6d46a16314525fe671beb97fb63479bf68d.jpg" 
+                             alt="Conteneur 40 pieds High Cube Occasion" 
+                             class="w-full h-full object-cover object-center filter brightness-90">
+                        <div class="absolute top-4 right-4 badge-used-a text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            OCCASION A
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">3 800 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 40' HC Occasion</h3>
+                        <p class="text-sm text-gray-500 mb-4">High Cube - Bon état - Volume max</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Hauteur 2.89m conservée</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Structure vérifiée</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Plancher solide</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Garantie 12 mois</li>
+                        </ul>
+                        <button onclick="openOrderModal('used-4', 'Conteneur 40\' High Cube Occasion', 3800, 'Occasion A')" 
+                                class="w-full bg-brand-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Used 5: 20ft Open Side -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group border border-gray-200">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/boxhub.com/532cb4784732b2f42fd5a9494601c840a8ae5c70" 
+                             alt="Conteneur Open Side Occasion" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute top-4 right-4 badge-used-a text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            OCCASION A
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">4 500 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 20' Open Side</h3>
+                        <p class="text-sm text-gray-500 mb-4">Ouverture latérale complète - Polyvalent</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Portes latérales fonctionnelles</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Serrures sécurisées</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Accès facile au contenu</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Idéal aménagement bureau</li>
+                        </ul>
+                        <button onclick="openOrderModal('used-5', 'Conteneur 20\' Open Side Occasion', 4500, 'Occasion A')" 
+                                class="w-full bg-brand-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Used 6: 40ft Refrigerated -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover group border border-gray-200">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.arconcontainer.com/d486b794131f9d434e02c8b76882db307ada06d5.jpg" 
+                             alt="Conteneur Refrigerated Occasion" 
+                             class="w-full h-full object-cover object-center filter brightness-95">
+                        <div class="absolute top-4 right-4 badge-used-a text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                            OCCASION A
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <div class="text-white font-bold text-2xl">9 500 $ CAD</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-brand-dark mb-2">Conteneur 40' Reefer Occ.</h3>
+                        <p class="text-sm text-gray-500 mb-4">Réfrigéré - Groupe testé - Économique</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Groupe frigo révisé et testé</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Maintien température vérifié</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Garantie groupe 6 mois</li>
+                            <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-blue-500 mr-2"></i> Isolation contrôlée</li>
+                        </ul>
+                        <button onclick="openOrderModal('used-6', 'Conteneur 40\' Reefer Occasion', 9500, 'Occasion A')" 
+                                class="w-full bg-brand-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Construction Sur Mesure -->
+    <section id="construction" class="py-20 bg-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold text-white mb-4">Construction <span class="text-brand-red">Sur Mesure</span></h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Nous construisons votre conteneur selon vos spécifications exactes. Bureau, habitation, commerce, stockage spécialisé...</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all cursor-pointer group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-red rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-home text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Habitation</h3>
+                                <p class="text-gray-300 text-sm mb-2">Maison container complète avec isolation, électricité, plomberie.</p>
+                                <span class="text-brand-red font-bold">À partir de 25 000 $</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all cursor-pointer group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-blue rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-briefcase text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Bureau de chantier</h3>
+                                <p class="text-gray-300 text-sm mb-2">Bureau mobile climatisé, sécurisé, prêt à l'emploi.</p>
+                                <span class="text-brand-blue font-bold">À partir de 8 500 $</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all cursor-pointer group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-store text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Commerce / Pop-up</h3>
+                                <p class="text-gray-300 text-sm mb-2">Restaurant, boutique, espace d'exposition avec vitrines.</p>
+                                <span class="text-green-400 font-bold">À partir de 15 000 $</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all cursor-pointer group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-snowflake text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Chambre froide</h3>
+                                <p class="text-gray-300 text-sm mb-2">Container réfrigéré pour stockage alimentaire ou médical.</p>
+                                <span class="text-purple-400 font-bold">À partir de 18 000 $</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6">Demandez un devis personnalisé</h3>
+                    <form id="custom-form" class="space-y-4" onsubmit="handleCustomOrder(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Type de projet</label>
+                                <select name="type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent" required>
+                                    <option value="">Choisir...</option>
+                                    <option>Habitation</option>
+                                    <option>Bureau</option>
+                                    <option>Commerce</option>
+                                    <option>Stockage spécial</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Dimensions souhaitées</label>
+                                <select name="size" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent" required>
+                                    <option value="">Choisir...</option>
+                                    <option>20 pieds</option>
+                                    <option>40 pieds</option>
+                                    <option>40 pieds HC</option>
+                                    <option>Sur mesure</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description du projet</label>
+                            <textarea name="description" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent" placeholder="Décrivez vos besoins spécifiques..." required></textarea>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                                <input type="text" name="fullname" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                                <input type="tel" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent" required>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-red text-white py-3 rounded-lg font-bold hover:bg-red-700 transition-all transform hover:scale-[1.02]">
+                            Envoyer ma demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="temoignages" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold text-brand-dark mb-4">Ils nous font <span class="text-brand-red">confiance</span></h2>
+                <p class="text-gray-600">Découvrez les témoignages de nos clients satisfaits</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Service impeccable ! Le conteneur neuf de 40 pieds a été livré en 3 jours à Montréal. Qualité exceptionnelle et équipe très professionnelle."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center text-white font-bold">PM</div>
+                        <div>
+                            <div class="font-bold text-brand-dark">Pierre Martin</div>
+                            <div class="text-sm text-gray-500">Directeur, LogiTech Québec</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Nous avons fait construire un bureau de chantier sur mesure. Le résultat dépasse nos attentes. Finitions parfaites et respect des délais."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-red rounded-full flex items-center justify-center text-white font-bold">SL</div>
+                        <div>
+                            <div class="font-bold text-brand-dark">Sarah Lemoine</div>
+                            <div class="text-sm text-gray-500">Architecte, Toronto</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Conteneur d'occasion acheté pour notre ferme. Excellente état, prix très compétitif. Je recommande vivement HUBBOX Canada !"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">JT</div>
+                        <div>
+                            <div class="font-bold text-brand-dark">Jean Tremblay</div>
+                            <div class="text-sm text-gray-500">Agriculteur, Alberta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Notre pop-up store container attire tous les regards dans le centre-ville de Vancouver. Design moderne et installation rapide."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">MC</div>
+                        <div>
+                            <div class="font-bold text-brand-dark">Marie Chen</div>
+                            <div class="text-sm text-gray-500">Fondatrice, Fashion Box</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Service client réactif et livraison ponctuelle à Calgary. Le conteneur réfrigéré fonctionne parfaitement pour notre entreprise alimentaire."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold">RB</div>
+                        <div>
+                            <div class="font-bold text-brand-dark">Robert Brown</div>
+                            <div class="text-sm text-gray-500">CEO, Fresh Foods Inc</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Deuxième achat chez HUBBOX. La qualité est constante et les prix restent compétitifs. Une entreprise canadienne fiable."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-dark rounded-full flex items-center justify-center text-white font-bold">DW</div>
+                        <div>
+                            <div class="font-bold text-brand-dark">David Wilson</div>
+                            <div class="text-sm text-gray-500">Contracteur, Ottawa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-20 bg-brand-red relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0 transform rotate-45 scale-150" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px);"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="font-heading text-4xl font-bold text-white mb-6">Prêt à commander votre conteneur ?</h2>
+            <p class="text-xl text-white/90 mb-8">Contactez-nous dès maintenant pour obtenir un devis gratuit et personnalisé.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+1234567890" class="bg-white text-brand-red px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-2">
+                    <i class="fas fa-phone"></i> +1 (234) 567-890
+                </a>
+                <a href="mailto:yarisjagua@gmail.com" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-brand-red transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-envelope"></i> yarisjagua@gmail.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center">
+                            <i class="fas fa-cube text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl">HUBBOX</h3>
+                            <p class="text-xs text-gray-400">CANADA INC</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">Votre partenaire de confiance pour l'achat et la construction de conteneurs au Canada.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-red">Produits</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#conteneurs-neufs" class="hover:text-white transition-colors">Conteneurs Neufs</a></li>
+                        <li><a href="#conteneurs-occasion" class="hover:text-white transition-colors">Conteneurs d'Occasion</a></li>
+                        <li><a href="#construction" class="hover:text-white transition-colors">Construction Sur Mesure</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Accessoires</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-red">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-map-marker-alt w-5"></i> 123 Rue Container, Montréal, QC</li>
+                        <li><i class="fas fa-phone w-5"></i> +1 (234) 567-890</li>
+                        <li><i class="fas fa-envelope w-5"></i> yarisjagua@gmail.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-red">Horaires</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>Lun - Ven: 8h00 - 18h00</li>
+                        <li>Samedi: 9h00 - 14h00</li>
+                        <li>Dimanche: Fermé</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">&copy; 2024 HUBBOX CANADA INC. Tous droits réservés.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-red transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-red transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-red transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-2xl leading-6 font-bold text-brand-dark mb-4" id="modal-title">Finaliser votre commande</h3>
+                            
+                            <div id="modal-product-details" class="bg-gray-50 p-4 rounded-lg mb-6 border-l-4 border-brand-red">
+                                <!-- Product details injected here -->
+                            </div>
+
+                            <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Nom complet *</label>
+                                    <input type="text" name="fullname" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-red focus:ring focus:ring-brand-red focus:ring-opacity-50 border p-2">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700">Téléphone *</label>
+                                        <input type="tel" name="phone" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-red focus:ring focus:ring-brand-red focus:ring-opacity-50 border p-2">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700">Email *</label>
+                                        <input type="email" name="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-red focus:ring focus:ring-brand-red focus:ring-opacity-50 border p-2">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Adresse de livraison complète *</label>
+                                    <textarea name="address" rows="2" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-red focus:ring focus:ring-brand-red focus:ring-opacity-50 border p-2" placeholder="Rue, Ville, Province, Code Postal"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Message (optionnel)</label>
+                                    <textarea name="message" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-red focus:ring focus:ring-brand-red focus:ring-opacity-50 border p-2" placeholder="Précisions sur la livraison..."></textarea>
+                                </div>
+                                <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
+                                    <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-brand-red text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:ml-3 sm:w-auto sm:text-sm">
+                                        Confirmer la commande
+                                    </button>
+                                    <button type="button" onclick="closeModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:w-auto sm:text-sm">
+                                        Annuler
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="notification" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i class="fas fa-check-circle text-2xl"></i>
+        <div>
+            <div class="font-bold">Demande envoyée !</div>
+            <div class="text-sm">Nous vous contacterons sous 24h.</div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration email
+        const EMAIL_DESTINATION = 'yarisjagua@gmail.com';
+
+        // Modal functions
+        let currentProduct = null;
+
+        function openOrderModal(id, name, price, condition) {
+            currentProduct = { id, name, price, condition };
+            const modal = document.getElementById('order-modal');
+            const details = document.getElementById('modal-product-details');
+            
+            const conditionColor = condition === 'Neuf' ? 'text-green-600' : 'text-blue-600';
+            
+            details.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="font-bold text-lg text-brand-dark">${name}</h4>
+                        <p class="text-sm text-gray-600 mt-1">État: <span class="${conditionColor} font-semibold">${condition}</span></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-brand-red">${price.toLocaleString()} $</div>
+                        <div class="text-xs text-gray-500">CAD</div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            currentProduct = null;
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            const subject = `Nouvelle commande HUBBOX - ${currentProduct.name}`;
+            const body = `
+Nouvelle commande reçue:
+
+PRODUIT:
+- Nom: ${currentProduct.name}
+- Prix: ${currentProduct.price.toLocaleString()} $ CAD
+- État: ${currentProduct.condition}
+- ID: ${currentProduct.id}
+
+CLIENT:
+- Nom: ${data.fullname}
+- Téléphone: ${data.phone}
+- Email: ${data.email}
+- Adresse: ${data.address}
+- Message: ${data.message || 'Aucun'}
+
+Date: ${new Date().toLocaleString('fr-CA')}
+            `;
+
+            window.location.href = `mailto:${EMAIL_DESTINATION}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            closeModal();
+            showNotification();
+            e.target.reset();
+        }
+
+        function handleCustomOrder(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            const subject = "Demande de devis - Construction sur mesure HUBBOX";
+            const body = `
+Nouvelle demande de construction sur mesure:
+
+TYPE: ${formData.get('type')}
+DIMENSIONS: ${formData.get('size')}
+DESCRIPTION: ${formData.get('description')}
+
+COORDONNÉES:
+- Nom: ${formData.get('fullname')}
+- Téléphone: ${formData.get('phone')}
+- Email: ${formData.get('email')}
+
+Date: ${new Date().toLocaleString('fr-CA')}
+            `;
+            
+            window.location.href = `mailto:${EMAIL_DESTINATION}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            showNotification();
+            e.target.reset();
+        }
+
+        function showNotification() {
+            const notif = document.getElementById('notification');
+            notif.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                notif.classList.add('translate-y-20', 'opacity-0');
+            }, 5000);
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-brand-dark/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                nav.classList.remove('bg-brand-dark/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
